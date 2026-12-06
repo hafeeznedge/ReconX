@@ -28,3 +28,21 @@ evidence/
 # Editor files
 .vscode/
 .idea/
+
+# Private assessment data
+evidence/
+reports/
+*.db
+*.sqlite3
+*.pem
+*.key
+.env
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/

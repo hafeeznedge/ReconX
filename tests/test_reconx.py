@@ -19,9 +19,9 @@ from reconx.http_audit import audit_service
 from reconx.linux_audit import file_status
 from reconx.risk_engine import build_assessment
 from reconx.history import (
-    add_assessment,
-    compare_assessments,
-    classify_change
+    save_snapshot,
+    get_snapshot,
+    compare_reports
 )
 from reconx.pdf_report import generate_pdf
 
@@ -252,37 +252,49 @@ class ReconXTests(unittest.TestCase):
             self.control_report("PASS", 2)
         )
 
-        first = add_assessment(before, "Baseline", db)
-        second = add_assessment(after, "Retest", db)
+        first, created = save_snapshot(before, db)
+        second, created_second = save_snapshot(after, db)
 
-        duplicate = add_assessment(before, "Duplicate", db)
+        self.assertTrue(created)
+        self.assertTrue(created_second)
+
+        duplicate, duplicate_created = save_snapshot(before, db)
 
         self.assertEqual(first, duplicate)
+        self.assertFalse(duplicate_created)
 
-        result = compare_assessments(first, second, db)
+        before_report = get_snapshot(first, db)[1]
+        after_report = get_snapshot(second, db)[1]
 
-        self.assertEqual(result["summary"]["IMPROVED"], 1)
+        result = compare_reports(
+            before_report, after_report
+        )
+
+        self.assertEqual(
+            result["summary"]["IMPROVED"], 1
+        )
 
     def test_remediation_classification(self):
-        self.assertEqual(
-            classify_change("PASS", "FAIL"),
-            "REGRESSION"
-        )
+        cases = [
+            ("PASS", "FAIL", "WORSENED"),
+            ("UNKNOWN", "PASS", "VERIFY"),
+            ("REVIEW", "PRESENT", "IMPROVED"),
+            ("PASS", None, "MISSING_CHECK")
+        ]
 
-        self.assertEqual(
-            classify_change("UNKNOWN", "PASS"),
-            "INCONCLUSIVE"
-        )
+        for old, new, expected in cases:
+            with self.subTest(old=old, new=new):
+                before = self.control_report(old, 1)
+                after = self.control_report(new, 2)
 
-        self.assertEqual(
-            classify_change("REVIEW", "PRESENT"),
-            "IMPROVED_PENDING_VALIDATION"
-        )
+                if new is None:
+                    after["checks"] = []
 
-        self.assertEqual(
-            classify_change("PASS", None),
-            "NOT_RETESTED"
-        )
+                result = compare_reports(before, after)
+
+                self.assertEqual(
+                    result["summary"][expected], 1
+                )
 
     def test_pdf_generation(self):
         source = self.write_json(
@@ -299,7 +311,7 @@ class ReconXTests(unittest.TestCase):
 
         output = self.folder / "test-report.pdf"
 
-        generate_pdf(path, output, "Test Analyst")
+        generate_pdf(path, output)
 
         self.assertTrue(output.exists())
         self.assertTrue(output.read_bytes().startswith(b"%PDF-"))
