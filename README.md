@@ -1,129 +1,214 @@
+
+<p align="center">
+  <img src="docs/assets/reconx-banner.png"
+       alt="ReconX Security Assessment Framework"
+       width="850">
+</p>
+
+# ReconX
+
+### Evidence-Based Cybersecurity Assessment Framework
 ![Tests](https://github.com/hafeeznedge/ReconX/actions/workflows/tests.yml/badge.svg)
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.10+-yellow)
 ![Platform](https://img.shields.io/badge/Platform-Linux-green)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Tests](https://img.shields.io/badge/Local_Tests-24_Passed-brightgreen)
 
-# ReconX
+ReconX is a modular Python command-line security
+assessment framework designed for vulnerability
+assessment, security configuration auditing,
+risk prioritization and remediation retesting.
 
-### Modular Security Assessment Framework
-
-ReconX is a Python-based command-line cybersecurity
-framework for authorized security assessments,
-configuration auditing and remediation validation.
-
-
-## Interactive Terminal Interface
-
-![ReconX Interactive Menu](docs/screenshots/menu.png)
-
-## Sample Security Assessment
-
-[Download Sample PDF Report](docs/samples/ReconX-Sample-Assessment.pdf)
-
+Developed by Mohammed Hafeez.
 
 ## Features
 
 - Network inventory and Nmap XML analysis
-- CVE intelligence using the NIST NVD API
-- Published CVSS severity analysis
+- NIST NVD vulnerability intelligence integration
+- CVE and CVSS 3.1/4.0 processing
 - HTTP security header auditing
 - SSL/TLS certificate verification
-- Linux system security auditing
+- Linux security configuration auditing
 - Centralized remediation prioritization
-- Professional PDF report generation
+- Automated PDF security reporting
 - SQLite assessment history
 - Before-and-after remediation comparison
-Add Color-coded interactive terminal interface under Features
-- Color-coded interactive terminal interface
+- Hardened XML parsing
+- Automated regression testing
+- Color-coded interactive terminal menu
 
-## Technologies
+## Technology Stack
 
 Python, Kali Linux, Nmap, OpenSSL, SQLite,
-Rich, ReportLab and NIST NVD API RICH.
+Rich, ReportLab, DefusedXML, Git and GitHub Actions.
 
 ## Architecture
 
-Security Evidence
-    |
-Analysis Modules
-    |
-Centralized Risk Engine
-    |
-Assessment History and Remediation Retesting
-    |
-PDF and JSON Reports
+```mermaid
+flowchart TD
+    A[Network Evidence] --> E[ReconX Risk Engine]
+    B[CVE Intelligence] --> E
+    C[HTTP and TLS Audit] --> E
+    D[Linux Security Audit] --> E
+    E --> F[Unified Assessment]
+    F --> G[PDF Report]
+    C --> H[SQLite History]
+    D --> H
+    H --> I[Remediation Comparison]
+```
 
 ## Installation
 
+Requires Linux and Python 3.10 or newer.
+Nmap and OpenSSL are used for the local lab.
+
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/hafeeznedge/ReconX.git
 cd ReconX
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
-```
-
-## Usage
-
-Launch the interactive interface:
-
-```bash
-reconx
-```
-
-Display available commands:
-
-```bash
-reconx --help
-```
-
-Check system requirements:
-
-```bash
+python -m pip install .
 reconx doctor
 ```
 
-Perform a local Linux security audit:
+## Available Commands
+
+| Command | Purpose |
+|---|---|
+| doctor | Check system environment |
+| banner | Display ReconX banner |
+| inventory | Analyze Nmap XML evidence |
+| cve | Retrieve vulnerability intelligence |
+| audit | Audit local HTTP and TLS services |
+| linux | Audit Linux security configuration |
+| risk | Consolidate security assessments |
+| report | Generate PDF security reports |
+| history | Manage assessment history |
+| compare | Compare remediation results |
+| menu | Open interactive terminal menu |
+
+## Usage
 
 ```bash
-reconx linux
+mkdir -p reports evidence
+
+reconx menu
+reconx --help
+reconx doctor
+reconx linux --json reports/linux-audit.json
+
+reconx risk reports/linux-audit.json \
+  --json reports/assessment.json
+
+reconx report reports/assessment.json \
+  --output reports/security-report.pdf
 ```
 
-## Testing
+For the complete HTTPS assessment and remediation
+demonstration, see [Lab Guide](docs/LAB.md).
+
+## Verified Lab Results
+
+During local HTTPS testing:
+
+- Two security controls improved from REVIEW to PASS.
+- Two additional controls improved to PRESENT.
+- Two TLS controls remained unchanged and passed.
+- An 11-page security assessment PDF was generated.
+
+Controls marked PRESENT require further validation.
+
+
+## Project Demonstration
+
+### Interactive Terminal Menu
+
+![ReconX Interactive Menu](docs/screenshots/menu.png)
+
+### Environment Verification
+
+![ReconX Environment](docs/screenshots/doctor.png)
+
+### Security Assessment
+
+![Risk Analysis](docs/screenshots/assessment.png)
+
+### Remediation Retesting
+
+![Remediation Results](docs/screenshots/retest.png)
+
+### Automated Testing (Earlier Milestone)
+
+![Automated Tests](docs/screenshots/tests.png)
+
+## Technical Achievements
+
+| Metric | Result |
+|---|---|
+| CLI commands | 11 |
+| Locally passing automated tests | 24 |
+| CI Python versions | 3.10, 3.12, 3.14 |
+| Initial security report | 11 pages |
+| Controls improved to PASS | 2 |
+| Controls improved pending validation | 2 |
+
+## Automated Testing
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Development milestone: 24 automated tests passed.
+Tests cover XML parsing, vulnerability intelligence,
+HTTP auditing, permission analysis, deduplication,
+assessment history, report generation and CLI behavior.
 
-...
+## Security Design
 
-## Security and Limitations
+- Loopback-only HTTP/TLS assessment
+- Read-only Linux auditing
+- Certificate verification enabled
+- Parameterized SQLite queries
+- XML entity and external reference protection
+- Private keys and assessment evidence excluded from Git
+- Potential CVE matches distinguished from verified findings
 
-ReconX is designed for authorized assessments and
-controlled security laboratories.
+## Limitations
 
-Active HTTP/TLS auditing is restricted to local
-loopback services. CVE matches require manual
-validation and do not establish exploitability.
+ReconX is a portfolio security assessment framework,
+not a replacement for a complete enterprise scanner.
 
-ReconX is not a replacement for comprehensive
-professional penetration testing.
+CVE candidates require manual applicability verification.
+The HTTP auditor checks a single response.
+The Linux auditor does not perform complete compliance audits.
+No exploitation is performed.
 
-Private assessment evidence is excluded from
-the public repository.
+## Responsible Use
+
+Use this software only on systems you own or have
+explicit authorization to assess.
 
 ## Development
 
-Built as an independent cybersecurity portfolio
-project using AI-assisted development and
-hands-on security lab testing.
+Developed with AI-assisted programming and
+hands-on validation in an isolated Kali Linux lab.
 
-## Author
+## Sample Security Deliverables
 
-Mohammed Hafeez
+ReconX produces structured security assessment reports
+and evidence-based remediation comparisons.
 
-Cybersecurity | Ethical Hacking | VAPT
+- [Sample Security Assessment PDF](docs/samples/ReconX-Sample-Assessment.pdf)
+- [Remediation Retest Evidence](docs/samples/remediation-retest.json)
+
+### Verified Remediation Results
+
+| Security Control | Before | After |
+|---|---|---|
+| MIME-sniffing protection | REVIEW | PASS |
+| Content Security Policy | REVIEW | PRESENT |
+| Clickjacking protection | REVIEW | PRESENT |
+| Referrer Policy | REVIEW | PASS |
+
+All demonstration results were obtained from an
+authorized local HTTPS testing environment.
+
+Controls marked PRESENT require additional validation.
