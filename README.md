@@ -67,7 +67,18 @@ cd ReconX
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
+```
+
+### Verify Installation
+
+```bash
 reconx doctor
+```
+
+### Launch ReconX
+
+```bash
+reconx
 ```
 
 ## Available Commands
