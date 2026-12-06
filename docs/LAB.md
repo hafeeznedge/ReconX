@@ -21,7 +21,6 @@ chmod 600 lab/key.pem
 ## Baseline Assessment
 
 Start the lab in a separate terminal:
-
 ```bash
 python lab/server.py
 ```
@@ -55,9 +54,12 @@ reconx audit --port 8443 --tls \
 ## Compare Results
 
 ```bash
-reconx history add reports/https-before.json --label Baseline
-reconx history add reports/https-after.json --label Retest
+reconx history save reports/https-before.json
+reconx history save reports/https-after.json
 reconx history list
+
+reconx compare reports/https-before.json reports/https-after.json \
+--json reports/remediation-retest.json
 ```
 
 Use the actual assessment IDs shown by the history command.

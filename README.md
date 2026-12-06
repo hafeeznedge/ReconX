@@ -6,6 +6,16 @@ ReconX is a Python-based command-line cybersecurity
 framework for authorized security assessments,
 configuration auditing and remediation validation.
 
+
+## Interactive Terminal Interface
+
+![ReconX Interactive Menu](docs/screenshots/menu.png)
+
+## Sample Security Assessment
+
+[Download Sample PDF Report](docs/samples/ReconX-Sample-Assessment.pdf)
+
+
 ## Features
 
 - Network inventory and Nmap XML analysis
@@ -81,6 +91,8 @@ python -m unittest discover -s tests -v
 ```
 
 Development milestone: 24 automated tests passed.
+
+...
 
 ## Security and Limitations
 
