@@ -54,6 +54,8 @@ Requires Linux and Python 3.10 or newer.
 Nmap and OpenSSL are used for the local lab.
 
 ```bash
+git clone https://github.com/hafeeznedge/ReconX.git
+cd ReconX
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
@@ -105,6 +107,36 @@ During local HTTPS testing:
 - An 11-page security assessment PDF was generated.
 
 Controls marked PRESENT require further validation.
+
+
+## Project Demonstration
+
+### Environment Verification
+
+![ReconX Environment](docs/screenshots/doctor.png)
+
+### Security Assessment
+
+![Risk Analysis](docs/screenshots/assessment.png)
+
+### Remediation Retesting
+
+![Remediation Results](docs/screenshots/retest.png)
+
+### Automated Testing
+
+![Automated Tests](docs/screenshots/tests.png)
+
+## Technical Achievements
+
+| Metric | Result |
+|---|---|
+| CLI commands | 10 |
+| Automated test cases | 16 |
+| CI Python versions | 3.10, 3.12, 3.14 |
+| Initial security report | 11 pages |
+| Controls improved to PASS | 2 |
+| Controls improved pending validation | 2 |
 
 ## Automated Testing
 
