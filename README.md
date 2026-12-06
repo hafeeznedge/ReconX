@@ -1,0 +1,143 @@
+# ReconX
+
+### Evidence-Based Cybersecurity Assessment Framework
+
+ReconX is a modular Python command-line security
+assessment framework designed for vulnerability
+assessment, security configuration auditing,
+risk prioritization and remediation retesting.
+
+Developed by Mohammed Hafeez.
+
+## Features
+
+- Network inventory and Nmap XML analysis
+- NIST NVD vulnerability intelligence integration
+- CVE and CVSS 3.1/4.0 processing
+- HTTP security header auditing
+- SSL/TLS certificate verification
+- Linux security configuration auditing
+- Centralized remediation prioritization
+- Automated PDF security reporting
+- SQLite assessment history
+- Before-and-after remediation comparison
+- Hardened XML parsing
+- Automated regression testing
+
+## Technology Stack
+
+Python, Kali Linux, Nmap, OpenSSL, SQLite,
+ReportLab, DefusedXML, Git and GitHub Actions.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Network Evidence] --> E[ReconX Risk Engine]
+    B[CVE Intelligence] --> E
+    C[HTTP and TLS Audit] --> E
+    D[Linux Security Audit] --> E
+    E --> F[Unified Assessment]
+    F --> G[PDF Report]
+    C --> H[SQLite History]
+    D --> H
+    H --> I[Remediation Comparison]
+```
+
+## Installation
+
+Requires Linux and Python 3.10 or newer.
+Nmap and OpenSSL are used for the local lab.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+reconx doctor
+```
+
+## Available Commands
+
+| Command | Purpose |
+|---|---|
+| doctor | Check system environment |
+| banner | Display ReconX banner |
+| inventory | Analyze Nmap XML evidence |
+| cve | Retrieve vulnerability intelligence |
+| audit | Audit local HTTP and TLS services |
+| linux | Audit Linux security configuration |
+| risk | Consolidate security assessments |
+| report | Generate PDF security reports |
+| history | Manage assessment history |
+| compare | Compare remediation results |
+
+## Usage
+
+```bash
+mkdir -p reports evidence
+
+reconx --help
+reconx doctor
+reconx linux --json reports/linux-audit.json
+
+reconx risk reports/linux-audit.json \
+  --json reports/assessment.json
+
+reconx report reports/assessment.json \
+  --output reports/security-report.pdf \
+  --author "Security Analyst"
+```
+
+For the complete HTTPS assessment and remediation
+demonstration, see [Lab Guide](docs/LAB.md).
+
+## Verified Lab Results
+
+During local HTTPS testing:
+
+- Two security controls improved from REVIEW to PASS.
+- Two additional controls improved to PRESENT.
+- Two TLS controls remained unchanged and passed.
+- An 11-page security assessment PDF was generated.
+
+Controls marked PRESENT require further validation.
+
+## Automated Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests cover XML parsing, vulnerability intelligence,
+HTTP auditing, permission analysis, deduplication,
+assessment history, report generation and CLI behavior.
+
+## Security Design
+
+- Loopback-only HTTP/TLS assessment
+- Read-only Linux auditing
+- Certificate verification enabled
+- Parameterized SQLite queries
+- XML entity and external reference protection
+- Private keys and assessment evidence excluded from Git
+- Potential CVE matches distinguished from verified findings
+
+## Limitations
+
+ReconX is a portfolio security assessment framework,
+not a replacement for a complete enterprise scanner.
+
+CVE candidates require manual applicability verification.
+The HTTP auditor checks a single response.
+The Linux auditor does not perform complete compliance audits.
+No exploitation is performed.
+
+## Responsible Use
+
+Use this software only on systems you own or have
+explicit authorization to assess.
+
+## Development
+
+Developed with AI-assisted programming and
+hands-on validation in an isolated Kali Linux lab.

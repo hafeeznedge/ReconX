@@ -1,0 +1,30 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Build files
+build/
+dist/
+
+# Private configuration
+.env
+.env.*
+*.pem
+*.key
+*.bak
+
+# Private security evidence
+reports/
+evidence/
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor files
+.vscode/
+.idea/
