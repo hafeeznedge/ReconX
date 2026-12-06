@@ -1,3 +1,10 @@
+![Tests](https://github.com/hafeeznedge/ReconX/actions/workflows/tests.yml/badge.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Python](https://img.shields.io/badge/Python-3.10+-yellow)
+![Platform](https://img.shields.io/badge/Platform-Linux-green)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Tests](https://img.shields.io/badge/Local_Tests-24_Passed-brightgreen)
+
 # ReconX
 
 ### Modular Security Assessment Framework
