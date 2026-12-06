@@ -1,6 +1,10 @@
 # ReconX
 
 ### Evidence-Based Cybersecurity Assessment Framework
+![Tests](https://github.com/hafeeznedge/ReconX/actions/workflows/tests.yml/badge.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Python](https://img.shields.io/badge/Python-3.10+-yellow)
+![Platform](https://img.shields.io/badge/Platform-Linux-green)
 
 ReconX is a modular Python command-line security
 assessment framework designed for vulnerability
