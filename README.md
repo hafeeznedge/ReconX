@@ -184,3 +184,25 @@ explicit authorization to assess.
 
 Developed with AI-assisted programming and
 hands-on validation in an isolated Kali Linux lab.
+
+## Sample Security Deliverables
+
+ReconX produces structured security assessment reports
+and evidence-based remediation comparisons.
+
+- [Sample Security Assessment PDF](docs/samples/ReconX-Sample-Assessment.pdf)
+- [Remediation Retest Evidence](docs/samples/remediation-retest.json)
+
+### Verified Remediation Results
+
+| Security Control | Before | After |
+|---|---|---|
+| MIME-sniffing protection | REVIEW | PASS |
+| Content Security Policy | REVIEW | PRESENT |
+| Clickjacking protection | REVIEW | PRESENT |
+| Referrer Policy | REVIEW | PASS |
+
+All demonstration results were obtained from an
+authorized local HTTPS testing environment.
+
+Controls marked PRESENT require additional validation.

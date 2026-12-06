@@ -1,0 +1,65 @@
+{
+    "type": "reconx-retest",
+    "target": "https://127.0.0.1:8443/",
+    "baseline_id": 1,
+    "retest_id": 2,
+    "baseline_label": "Initial HTTPS Assessment",
+    "retest_label": "Hardened HTTPS Retest",
+    "baseline_timestamp": "2026-12-06T13:57:39.511358+00:00",
+    "retest_timestamp": "2026-12-06T13:58:20.991729+00:00",
+    "summary": {
+        "IMPROVED": 2,
+        "IMPROVED_PENDING_VALIDATION": 2,
+        "UNCHANGED": 2
+    },
+    "changes": [
+        {
+            "id": "HTTP-001",
+            "before": "REVIEW",
+            "after": "PASS",
+            "change": "IMPROVED",
+            "before_evidence": "X-Content-Type-Options missing",
+            "after_evidence": "nosniff"
+        },
+        {
+            "id": "HTTP-002",
+            "before": "REVIEW",
+            "after": "PRESENT",
+            "change": "IMPROVED_PENDING_VALIDATION",
+            "before_evidence": "Content-Security-Policy missing",
+            "after_evidence": "default-src 'none'; frame-ancestors 'none'"
+        },
+        {
+            "id": "HTTP-003",
+            "before": "REVIEW",
+            "after": "PRESENT",
+            "change": "IMPROVED_PENDING_VALIDATION",
+            "before_evidence": "No recognized framing policy",
+            "after_evidence": "Framing policy present"
+        },
+        {
+            "id": "HTTP-004",
+            "before": "REVIEW",
+            "after": "PASS",
+            "change": "IMPROVED",
+            "before_evidence": "Referrer-Policy missing",
+            "after_evidence": "no-referrer"
+        },
+        {
+            "id": "TLS-001",
+            "before": "PASS",
+            "after": "PASS",
+            "change": "UNCHANGED",
+            "before_evidence": "Certificate and identity verified",
+            "after_evidence": "Certificate and identity verified"
+        },
+        {
+            "id": "TLS-002",
+            "before": "PASS",
+            "after": "PASS",
+            "change": "UNCHANGED",
+            "before_evidence": "Certificate expires in 89 days",
+            "after_evidence": "Certificate expires in 89 days"
+        }
+    ]
+}
