@@ -1,3 +1,10 @@
+
+<p align="center">
+  <img src="docs/assets/reconx-banner.png"
+       alt="ReconX Security Assessment Framework"
+       width="850">
+</p>
+
 # ReconX
 
 ### Evidence-Based Cybersecurity Assessment Framework
